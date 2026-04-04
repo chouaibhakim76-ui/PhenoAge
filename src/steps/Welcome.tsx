@@ -2,6 +2,94 @@ import { motion } from 'framer-motion'
 import DNAStrand from '../components/DNAStrand'
 import { createGeneRegions } from '../lib/geneRegions'
 
+// ── Pill badge inline SVG icons (animated) ──────────────────────────────────
+function PillHelixIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style={{flexShrink:0}}>
+      <defs>
+        <linearGradient id="ph1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#E8985A" />
+          <stop offset="100%" stopColor="#E06B5E" />
+        </linearGradient>
+        <linearGradient id="ph2" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#D4A76A" />
+          <stop offset="100%" stopColor="#8BAA7F" />
+        </linearGradient>
+        <style>{`
+          @keyframes hlx{0%,100%{transform:scaleY(1);}50%{transform:scaleY(-1);}}
+          .ha{animation:hlx 2.2s ease-in-out infinite;transform-origin:9px 9px;}
+        `}</style>
+      </defs>
+      {/* Left strand */}
+      <path d="M4 2 C6 5, 4 9, 6 13 C8 17, 6 16, 6 17" stroke="url(#ph1)" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+      {/* Right strand */}
+      <path d="M14 2 C12 5, 14 9, 12 13 C10 17, 12 16, 12 17" stroke="url(#ph2)" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+      {/* Rungs */}
+      <g className="ha">
+        <line x1="5.5" y1="4.5" x2="12.5" y2="4.5" stroke="#E8985A" strokeWidth="1.2" strokeLinecap="round" />
+        <line x1="5" y1="8" x2="13" y2="8" stroke="#D4A76A" strokeWidth="1.2" strokeLinecap="round" />
+        <line x1="5.5" y1="11.5" x2="12.5" y2="11.5" stroke="#8BAA7F" strokeWidth="1.2" strokeLinecap="round" />
+        <line x1="6" y1="15" x2="12" y2="15" stroke="#E06B5E" strokeWidth="1.2" strokeLinecap="round" />
+      </g>
+    </svg>
+  )
+}
+function PillLightningIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style={{flexShrink:0}}>
+      <defs>
+        <linearGradient id="pli" x1="0%" y1="0%" x2="50%" y2="100%">
+          <stop offset="0%" stopColor="#FFD54F" />
+          <stop offset="50%" stopColor="#E8985A" />
+          <stop offset="100%" stopColor="#E06B5E" />
+        </linearGradient>
+        <filter id="plg">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="b" />
+          <feComposite in="SourceGraphic" in2="b" operator="over" />
+        </filter>
+        <style>{`
+          @keyframes plz{0%,100%{opacity:0.7;transform:scale(0.92);}50%{opacity:1;transform:scale(1.08);}}
+          .pla{animation:plz 1.1s ease-in-out infinite;transform-origin:9px 9px;}
+        `}</style>
+      </defs>
+      {/* glow copy */}
+      <path d="M11 1 L5 10 L9.5 10 L7 17 L13 8 L8.5 8Z" fill="#FFD54F" opacity="0.3" filter="url(#plg)" />
+      {/* main bolt */}
+      <g className="pla">
+        <path d="M11 1 L5 10 L9.5 10 L7 17 L13 8 L8.5 8Z" fill="url(#pli)" />
+        <path d="M11 1 L5 10 L9.5 10 L7 17 L13 8 L8.5 8Z" fill="rgba(255,255,255,0.25)" clipPath="inset(0 50% 0 0)" />
+      </g>
+    </svg>
+  )
+}
+function PillLeafIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style={{flexShrink:0}}>
+      <defs>
+        <radialGradient id="plf" cx="40%" cy="30%" r="70%">
+          <stop offset="0%" stopColor="#A8D58A" />
+          <stop offset="100%" stopColor="#4A7A35" />
+        </radialGradient>
+        <style>{`
+          @keyframes leaf{0%,100%{transform:rotate(-8deg);}50%{transform:rotate(8deg);}}
+          .la{animation:leaf 2.5s ease-in-out infinite;transform-origin:7px 14px;}
+        `}</style>
+      </defs>
+      <g className="la">
+        {/* leaf */}
+        <path d="M7 14 C2 10, 2 3, 9 2 C15 2, 16 9, 11 12 C9.5 13, 8 14, 7 14Z" fill="url(#plf)" />
+        {/* specular */}
+        <path d="M7 14 C2 10, 2 3, 9 2 C15 2, 16 9, 11 12 C9.5 13, 8 14, 7 14Z" fill="rgba(255,255,255,0.22)" clipPath="inset(0 50% 50% 0)" />
+        {/* midrib */}
+        <path d="M7 14 C8 11, 9 7, 9 2" stroke="rgba(255,255,255,0.45)" strokeWidth="0.9" strokeLinecap="round" fill="none" />
+        {/* stem */}
+        <path d="M7 14 C7 16, 8 17, 9 17" stroke="#4A7A35" strokeWidth="1.2" strokeLinecap="round" fill="none" />
+      </g>
+    </svg>
+  )
+}
+// ──────────────────────────────────────────────────────────────────────────────
+
 interface WelcomeProps {
   onBegin: () => void
 }
@@ -196,14 +284,14 @@ export default function Welcome({ onBegin }: WelcomeProps) {
           </p>
           {/* Feature pills */}
           <div className="flex flex-wrap items-center justify-center gap-3 mt-4">
-            {[
-              { label: '3D Methylation Sim', icon: '🧬' },
-              { label: 'Personalised Risks', icon: '⚡' },
-              { label: 'Lifestyle Impact', icon: '🌿' },
-            ].map((pill) => (
+            {([
+              { label: '3D Methylation Sim', icon: 'helix' },
+              { label: 'Personalised Risks', icon: 'lightning' },
+              { label: 'Lifestyle Impact', icon: 'leaf' },
+            ] as const).map((pill) => (
               <div
                 key={pill.label}
-                className="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-medium"
+                className="flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium"
                 style={{
                   background: 'linear-gradient(135deg, rgba(255,255,255,0.88), rgba(255,248,235,0.8))',
                   border: '1px solid rgba(232,152,90,0.25)',
@@ -212,7 +300,9 @@ export default function Welcome({ onBegin }: WelcomeProps) {
                   backdropFilter: 'blur(12px)',
                 }}
               >
-                <span>{pill.icon}</span>
+                {pill.icon === 'helix' && <PillHelixIcon />}
+                {pill.icon === 'lightning' && <PillLightningIcon />}
+                {pill.icon === 'leaf' && <PillLeafIcon />}
                 <span>{pill.label}</span>
               </div>
             ))}

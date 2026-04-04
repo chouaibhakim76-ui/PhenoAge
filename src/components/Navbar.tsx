@@ -50,12 +50,40 @@ export default function Navbar({ currentStep, onStepClick, onReset }: NavbarProp
           )}
           {/* Logo */}
           <div className="flex items-center gap-2">
-            <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
-              <circle cx="20" cy="20" r="18" stroke="#E8985A" strokeWidth="2" fill="none" />
-              <path d="M12 20 Q16 14, 20 20 Q24 26, 28 20" stroke="#E06B5E" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-              <path d="M12 20 Q16 26, 20 20 Q24 14, 28 20" stroke="#D4A76A" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-              <circle cx="16" cy="18" r="2" fill="#E8985A" opacity="0.7" />
-              <circle cx="24" cy="22" r="2" fill="#E06B5E" opacity="0.7" />
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="nav_sphere" cx="38%" cy="30%" r="62%">
+                  <stop offset="0%" stopColor="#FFE0B8" />
+                  <stop offset="50%" stopColor="#E8985A" />
+                  <stop offset="100%" stopColor="#A05010" />
+                </radialGradient>
+                <radialGradient id="nav_shine" cx="28%" cy="22%" r="42%">
+                  <stop offset="0%" stopColor="white" stopOpacity="0.55" />
+                  <stop offset="100%" stopColor="white" stopOpacity="0" />
+                </radialGradient>
+                <filter id="nav_glow">
+                  <feDropShadow dx="0" dy="0" stdDeviation="4" floodColor="#E8985A" floodOpacity="0.5" />
+                </filter>
+                <style>{`
+                  @keyframes nav_pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.07);}}
+                  .nav_sp{animation:nav_pulse 2.8s ease-in-out infinite;transform-origin:20px 20px;}
+                `}</style>
+              </defs>
+              {/* subtle orbit ring */}
+              <ellipse cx="20" cy="20" rx="18" ry="7" stroke="#E8985A" strokeWidth="0.8" fill="none" opacity="0.2"
+                transform="rotate(30 20 20)" />
+              {/* 3D sphere */}
+              <g className="nav_sp" filter="url(#nav_glow)">
+                <circle cx="20" cy="20" r="16" fill="url(#nav_sphere)" />
+                <circle cx="20" cy="20" r="16" fill="url(#nav_shine)" />
+              </g>
+              {/* DNA sine waves */}
+              <path d="M8 20 Q12 13, 16 20 Q20 27, 24 20 Q28 13, 32 20" stroke="white" strokeWidth="2" fill="none" strokeLinecap="round" opacity="0.9" />
+              <path d="M8 20 Q12 27, 16 20 Q20 13, 24 20 Q28 27, 32 20" stroke="rgba(255,255,255,0.45)" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+              {/* rungs */}
+              <line x1="13" y1="17" x2="13" y2="23" stroke="rgba(255,255,255,0.55)" strokeWidth="1.2" strokeLinecap="round" />
+              <line x1="20" y1="14" x2="20" y2="26" stroke="rgba(255,255,255,0.55)" strokeWidth="1.2" strokeLinecap="round" />
+              <line x1="27" y1="17" x2="27" y2="23" stroke="rgba(255,255,255,0.55)" strokeWidth="1.2" strokeLinecap="round" />
             </svg>
             <span className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--color-warm-brown)]">
               EpiGenome

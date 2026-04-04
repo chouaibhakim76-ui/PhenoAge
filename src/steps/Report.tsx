@@ -27,10 +27,47 @@ export default function Report({ result, profile, onReset }: ReportProps) {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-12"
         >
-          <svg width="48" height="48" viewBox="0 0 56 56" className="mx-auto mb-4">
-            <circle cx="28" cy="28" r="26" stroke="#E8985A" strokeWidth="1.5" fill="none" opacity="0.4" />
-            <path d="M14 28 Q21 18, 28 28 Q35 38, 42 28" stroke="#E06B5E" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-            <path d="M14 28 Q21 38, 28 28 Q35 18, 42 28" stroke="#D4A76A" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+          {/* Animated 3D EpiGenome logo */}
+          <svg width="72" height="72" viewBox="0 0 72 72" className="mx-auto mb-4" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="rlogo_bg" cx="40%" cy="35%" r="60%">
+                <stop offset="0%" stopColor="#FFE8CC" />
+                <stop offset="50%" stopColor="#E8985A" />
+                <stop offset="100%" stopColor="#B05A20" />
+              </radialGradient>
+              <radialGradient id="rlogo_shine" cx="30%" cy="25%" r="45%">
+                <stop offset="0%" stopColor="white" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="white" stopOpacity="0" />
+              </radialGradient>
+              <filter id="rlogo_glow">
+                <feDropShadow dx="0" dy="0" stdDeviation="7" floodColor="#E8985A" floodOpacity="0.45" />
+              </filter>
+              <style>{`
+                @keyframes rlogo_rot{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+                @keyframes rlogo_pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+                .rla{animation:rlogo_rot 8s linear infinite;transform-origin:36px 36px;}
+                .rlb{animation:rlogo_pulse 2.5s ease-in-out infinite;transform-origin:36px 36px;}
+              `}</style>
+            </defs>
+            {/* Outer orbit rings */}
+            <ellipse cx="36" cy="36" rx="34" ry="14" stroke="#E8985A" strokeWidth="1" fill="none" opacity="0.25" className="rla" />
+            <ellipse cx="36" cy="36" rx="34" ry="14" stroke="#D4A76A" strokeWidth="0.8" fill="none" opacity="0.18"
+              transform="rotate(60 36 36)" style={{animation:'rlogo_rot 12s linear infinite reverse',transformOrigin:'36px 36px'}} />
+            {/* main sphere */}
+            <g className="rlb" filter="url(#rlogo_glow)">
+              <circle cx="36" cy="36" r="22" fill="url(#rlogo_bg)" />
+              <circle cx="36" cy="36" r="22" fill="url(#rlogo_shine)" />
+            </g>
+            {/* DNA wave 1 */}
+            <path d="M18 36 Q24 26, 30 36 Q36 46, 42 36 Q48 26, 54 36"
+              stroke="white" strokeWidth="2.2" fill="none" strokeLinecap="round" opacity="0.85" />
+            {/* DNA wave 2 */}
+            <path d="M18 36 Q24 46, 30 36 Q36 26, 42 36 Q48 46, 54 36"
+              stroke="rgba(255,255,255,0.5)" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+            {/* rungs */}
+            {[24,31,38,45].map((x,i) => (
+              <line key={i} x1={x} y1={(i%2===0)?32:40} x2={x} y2={(i%2===0)?40:32} stroke="rgba(255,255,255,0.55)" strokeWidth="1.2" strokeLinecap="round" />
+            ))}
           </svg>
           <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl font-bold text-[var(--color-warm-brown)] mb-2">
             Your EpiGenome Report
@@ -146,9 +183,30 @@ export default function Report({ result, profile, onReset }: ReportProps) {
           </h2>
           <div className="space-y-3">
             {result.recommendations.map((rec, i) => (
-              <div key={i} className="flex gap-3">
-                <div className="w-6 h-6 rounded-full bg-[var(--color-sage)] bg-opacity-15 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <span className="text-xs font-bold text-[var(--color-sage)]">{i + 1}</span>
+              <div key={i} className="flex gap-3 items-start">
+                {/* Animated number badge */}
+                <div className="flex-shrink-0 mt-0.5" style={{width:26,height:26}}>
+                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <radialGradient id={`rec_bg_${i}`} cx="38%" cy="28%" r="65%">
+                        <stop offset="0%" stopColor={i===0?'#A8D5A2':i===1?'#F2B97B':'#B39DDB'} />
+                        <stop offset="100%" stopColor={i===0?'#4A7A45':i===1?'#B05A20':'#5E35B1'} />
+                      </radialGradient>
+                      <radialGradient id={`rec_sh_${i}`} cx="30%" cy="22%" r="45%">
+                        <stop offset="0%" stopColor="white" stopOpacity="0.5" />
+                        <stop offset="100%" stopColor="white" stopOpacity="0" />
+                      </radialGradient>
+                      <filter id={`rec_glow_${i}`}>
+                        <feDropShadow dx="0" dy="2" stdDeviation="3"
+                          floodColor={i===0?'#8BAA7F':i===1?'#E8985A':'#9575CD'}
+                          floodOpacity="0.45" />
+                      </filter>
+                    </defs>
+                    <circle cx="13" cy="13" r="12" fill={`url(#rec_bg_${i})`} filter={`url(#rec_glow_${i})`} />
+                    <circle cx="13" cy="13" r="12" fill={`url(#rec_sh_${i})`} />
+                    <text x="13" y="17.5" textAnchor="middle" fontSize="11" fontWeight="700"
+                      fill="white" fontFamily="DM Sans, sans-serif">{i+1}</text>
+                  </svg>
                 </div>
                 <p className="text-sm text-[var(--color-warm-brown)] leading-relaxed">{rec}</p>
               </div>

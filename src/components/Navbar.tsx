@@ -16,9 +16,16 @@ export default function Navbar({ currentStep, onStepClick, onReset }: NavbarProp
     <motion.nav
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] as const }}
-      className="fixed top-0 left-0 right-0 z-50 px-6 py-4"
-      style={{ background: 'rgba(251, 247, 240, 0.85)', backdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(212,167,106,0.15)' }}
+      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] as const }}
+      className="fixed top-0 left-0 right-0 z-50 px-6 py-3"
+      style={{
+        background: 'linear-gradient(135deg, rgba(255,255,255,0.82) 0%, rgba(255,252,247,0.78) 100%)',
+        backdropFilter: 'blur(32px) saturate(1.6)',
+        WebkitBackdropFilter: 'blur(32px) saturate(1.6)',
+        borderBottom: '1px solid rgba(212,167,106,0.2)',
+        boxShadow:
+          '0 1px 0 rgba(255,255,255,0.9) inset, 0 4px 24px rgba(61,43,31,0.07), 0 1px 4px rgba(61,43,31,0.04)',
+      }}
     >
       <div className="max-w-6xl mx-auto flex items-center justify-between">
         {/* Left: back + logo */}
@@ -98,8 +105,23 @@ export default function Navbar({ currentStep, onStepClick, onReset }: NavbarProp
         {/* Reset */}
         <button
           onClick={onReset}
-          className="text-sm font-medium px-4 py-2 rounded-full transition-all duration-300 hover:bg-[var(--color-cream-dark)]"
-          style={{ color: 'var(--color-warm-brown-light)' }}
+          className="text-sm font-medium px-4 py-2 rounded-full transition-all duration-300"
+          style={{
+            color: 'var(--color-warm-brown-light)',
+            border: '1px solid transparent',
+          }}
+          onMouseEnter={e => {
+            const el = e.currentTarget
+            el.style.background = 'rgba(232,152,90,0.08)'
+            el.style.borderColor = 'rgba(232,152,90,0.25)'
+            el.style.color = 'var(--color-amber)'
+          }}
+          onMouseLeave={e => {
+            const el = e.currentTarget
+            el.style.background = 'transparent'
+            el.style.borderColor = 'transparent'
+            el.style.color = 'var(--color-warm-brown-light)'
+          }}
         >
           Start Over
         </button>

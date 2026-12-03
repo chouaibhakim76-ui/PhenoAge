@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Old reference renders and screenshots kept locally, not in git
+.archive
+.playwright-mcp
+*.png
+!public/*.png
+!docs/screenshots/*.png
